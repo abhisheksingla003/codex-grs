@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Rolling shutter products by Goyal Rolling Shutters — Aluminium, Galvalume, Perforated, Polycarbonate, Motorized shutters, High Speed Doors, Boom Barriers, Dock Levelers and MS Structures. Delhi NCR.">
+<link rel="canonical" href="https://goyalrollingshutters.com/products.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/images/site/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rolling Shutter Products | Goyal Rolling Shutters Delhi">
+<meta property="og:description" content="Rolling shutter products by Goyal Rolling Shutters — Aluminium, Galvalume, Perforated, Polycarbonate, Motorized shutters, High Speed Doors, Boom Barriers, Dock Levelers. Delhi NCR.">
+<meta property="og:url" content="https://goyalrollingshutters.com/products.html">
+<meta property="og:image" content="https://goyalrollingshutters.com/images/site/hero.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goyalrollingshutters.com/images/site/hero.jpg">
+<title>Rolling Shutter Products | Goyal Rolling Shutters Delhi</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+.filter-bar { display: flex; gap: 2px; background: var(--border); margin-bottom: 2px; flex-wrap: wrap; }
+.filter-btn { font-family: var(--fd); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 12px 20px; background: var(--bg2); border: none; color: var(--mid); cursor: pointer; transition: all .2s; }
+.filter-btn:hover { background: var(--bg3); color: var(--dark); }
+.filter-btn.active { background: var(--dark); color: var(--amber); }
+.products-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: var(--border); }
+.prod-card { background: var(--white); position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 3/4; display: flex; flex-direction: column; justify-content: flex-end; transition: box-shadow .3s; }
+.prod-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,.14); }
+.prod-img { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.prod-img svg { width: 100%; height: 100%; display: block; transition: transform .5s; }
+.prod-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.7) saturate(.7); transition: transform .5s, filter .4s; }
+.prod-card:hover .prod-img svg, .prod-card:hover .prod-img img { transform: scale(1.05); }
+.prod-card:hover .prod-img img { filter: brightness(.85) saturate(.9); }
+.prod-body { position: relative; z-index: 2; padding: 18px 20px 22px; background: linear-gradient(to top, rgba(0,0,0,.88) 0%, transparent 100%); }
+.prod-num { font-family: var(--fm); font-size: 10px; letter-spacing: .2em; color: var(--amber); margin-bottom: 5px; }
+.prod-name { font-family: var(--fd); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #fff; line-height: 1.2; margin-bottom: 3px; }
+.prod-desc { font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.4; max-height: 0; overflow: hidden; transition: max-height .3s; }
+.prod-card:hover .prod-desc { max-height: 60px; }
+.prod-tag { position: absolute; top: 16px; left: 16px; z-index: 3; background: var(--amber); color: #fff; font-family: var(--fm); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; padding: 4px 8px; }
+
+/* Detail panel */
+.detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 800; backdrop-filter: blur(4px); }
+.detail-overlay.open { display: flex; align-items: center; justify-content: center; padding: 20px; }
+.detail-panel { background: var(--white); max-width: 880px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+.detail-header { background: var(--dark); padding: 40px 48px; position: relative; }
+.detail-header::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--amber); }
+.detail-close { position: absolute; top: 20px; right: 24px; width: 36px; height: 36px; background: rgba(255,255,255,.08); border: none; color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.detail-close:hover { background: var(--amber); }
+.detail-tag { font-family: var(--fm); font-size: 10px; letter-spacing: .2em; color: var(--amber); text-transform: uppercase; margin-bottom: 10px; }
+.detail-title { font-family: var(--fd); font-size: 36px; font-weight: 700; text-transform: uppercase; color: #fff; line-height: 1; margin-bottom: 10px; }
+.detail-sub { font-size: 14px; color: rgba(255,255,255,.5); }
+.detail-body { padding: 40px 48px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.benefit-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.benefit-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--mid); }
+.benefit-check { color: var(--amber); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.apps-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.apps-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mid); }
+.apps-list li::before { content: '?'; color: var(--amber); font-weight: 700; flex-shrink: 0; }
+.detail-cta { background: var(--bg2); padding: 32px; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+@media(max-width:1024px){.products-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.products-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.detail-body{padding:24px}.detail-header{padding:32px 24px}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div id="global-header"></div>
+
+<main id="main-content">
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="breadcrumb"><a href="/index.html">Home</a><span class="breadcrumb-sep">›</span><span>Products</span></div>
+    <div class="ph-tag">12 Product Lines</div>
+    <h1 class="ph-title">Complete Access &amp;<br><span class="accent">Security Solutions</span></h1>
+    <p class="ph-sub">Aluminium, galvalume, perforated, polycarbonate, mesh — plus high speed doors, sliding gates, boom barriers and more. Free site visit + exact price in 2 hours.</p>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>Aluminium Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Galvalume Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Perforated Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Polycarbonate Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mesh Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>High Speed Doors</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Sliding Gates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Boom Barriers</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Dock Levelers</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>MS Structures</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Aluminium Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Galvalume Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Perforated Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Polycarbonate Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mesh Shutters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>High Speed Doors</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Sliding Gates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Boom Barriers</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Dock Levelers</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>MS Structures</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" style="background:var(--bg2);padding-bottom:64px">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px" class="reveal">
+      <div>
+        <div class="section-tag">Our Products</div>
+        <h2 class="section-title">Browse All <span class="dim">Solutions</span></h2>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="shutter">Shutters</button>
+        <button class="filter-btn" data-cat="door">Doors</button>
+        <button class="filter-btn" data-cat="access">Access</button>
+        <button class="filter-btn" data-cat="structure">Structures</button>
+      </div>
+    </div>
+    <div class="products-grid reveal" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-left">
+    <div class="cta-banner-title">Free Site Visit<br><span>This Week</span></div>
+    <div class="cta-banner-sub">Our engineer visits, measures and quotes — same day, no obligation.</div>
+  </div>
+  <div class="cta-banner-right">
+    <a href="/contact.html" class="btn btn-amber btn-lg">Book Free Visit</a>
+    <a href="tel:+919971249043" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,.25)">Call Now</a>
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<div id="global-footer"></div>
+<div class="float-cta"><a href="https://wa.me/919971249043?text=Hi%2C%20I%20want%20a%20free%20quote%20for%20rolling%20shutters%20at%20my%20premises." class="float-btn float-btn-wa" aria-label="WhatsApp us"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg> WhatsApp</a><a href="tel:+919971249043" class="float-btn float-btn-dark" aria-label="Call us"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.57 4.9 2 2 0 0 1 3.54 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call Now</a></div>
+
+<script>
+// Hamburger Menu
+const products = [
+  { id:1, num:'01', cat:'shutter', tag:'Most Popular', name:'Aluminium Rolling Shutters', sub:'Rust-free, lightweight, motorized or manual', desc:'Double-wall extruded slats with anodized or powder-coated finish.', img:'images/products/commercial-shutter.jpg',
+    benefits:['Double-wall extruded alloy 6063-T5 slats','Zero rust — self-anodizing aluminium','Anodized or powder-coated in any RAL colour','50% lighter than steel','Motorized or manual, up to 18 ft wide'],
+    apps:['Retail shops and boutiques','Showrooms and office entrances','Modern residential garages','Malls and commercial complexes'],
+    specs:[['Material','Aluminium alloy 6063-T5'],['Slat Thickness','0.8–1.2 mm double-wall'],['Width Range','Up to 18 ft (custom)'],['Operation','Spring / Manual / Motorized'],['Warranty','2 years on installation']] },
+  { id:2, num:'02', cat:'shutter', name:'Galvalume Rolling Shutters', sub:'2–4× more corrosion-resistant than plain GI', desc:'Zinc-aluminium coating for superior weather resistance and longevity.', img:'images/products/galvalume-shutters.jpg',
+    benefits:['Zn55/Al43.5 coating — 2-4× more corrosion-resistant','Standard, perforated and insulated variants','Handles wide spans up to 24 ft','Chain / Spring / Motorized operation'],
+    apps:['Industrial facilities and factories','Warehouses and godowns','Large commercial loading bays','Harsh-environment installations'],
+    specs:[['Material','Galvalume (Zn55/Al43.5/Si1.5)'],['Slat Thickness','0.5–0.8 mm'],['Width Range','Up to 24 ft'],['Variants','Standard / Perforated / Insulated'],['Warranty','2 years']] },
+  { id:3, num:'03', cat:'shutter', name:'Perforated Shutters', sub:'Display visibility & airflow while fully closed', desc:'Micro-perforations allow display and ventilation — security without hiding your store.', img:'images/products/perforated-shutters.jpg',
+    benefits:['20–40% open area — display stays visible','Airflow and ventilation — reduces heat','Micro-perforated or standard punched slat','Full steel strength — no security compromise','Powder-coated in any RAL colour'],
+    apps:['Retail boutiques and showrooms','Electronics and mobile stores','Food and beverage outlets','Mall and shopping centre units'],
+    specs:[['Material','GI / MS / Aluminium'],['Perforation','20–40% open area'],['Width Range','Up to 20 ft'],['Operation','Manual / Motorized'],['Warranty','1 year']] },
+  { id:4, num:'04', cat:'shutter', name:'Polycarbonate Shutters', sub:'Transparent — 250× stronger than glass', desc:'Multi-wall PC panels reinforced with internal steel rods — strong and visually open.', img:'images/products/polycarbonate-shutters.jpg',
+    benefits:['Fully transparent — store visible when closed','Internal steel rods — forced-entry resistant','UV-stabilized polycarbonate — no yellowing','Impact resistant — 250× stronger than glass','Motorized or manual'],
+    apps:['Showrooms and modern retail','Pharmacies and medical stores','Jewellery shops and boutiques','Banks and financial institutions'],
+    specs:[['Panel Material','Multi-wall UV polycarbonate'],['Reinforcement','Internal steel rods'],['Transparency','100% visibility'],['Width Range','Up to 16 ft'],['Warranty','2 years']] },
+  { id:5, num:'05', cat:'shutter', name:'Mesh Shutters', sub:'80–95% open area — maximum visibility', desc:'Galvanized or stainless steel mesh for shops, malls and commercial spaces.', img:'images/products/mesh-shutters.jpg',
+    benefits:['80–95% open area — near-full visibility','Excellent ventilation — no heat build-up','Galvanized or stainless steel variants','High intrusion resistance','Manual or motorized'],
+    apps:['Retail shops and outlets','Shopping malls and food courts','Bank branches and ATM lobbies','Storage units needing ventilation'],
+    specs:[['Material','GI / Stainless steel'],['Mesh Open Area','80–95%'],['Width Range','Up to 20 ft'],['Operation','Manual / Motorized'],['Warranty','1 year']] },
+  { id:6, num:'06', cat:'door', name:'High Speed Doors', sub:'Opens and closes in under 2 seconds', desc:'PVC rapid doors for pharma, food & cold storage — minimize air exchange and energy loss.', img:'images/products/high-speed-doors.jpg',
+    benefits:['Opens and closes in under 2 seconds','Minimises air exchange — reduces energy','Auto-reset after accidental collision','Radar, loop detector or push-button control','Food-safe and pharma-grade PVC variants'],
+    apps:['Pharmaceutical manufacturing plants','Food processing and packaging units','Cold storage and refrigerated warehouses','Logistics and distribution hubs'],
+    specs:[['Curtain Material','PVC (food-safe / pharma-grade)'],['Opening Speed','0.5–1.5 m/s'],['Width Range','Up to 10 m'],['Control','Radar / Loop / Push-button'],['Warranty','2 years']] },
+  { id:7, num:'07', cat:'access', name:'Sliding Gates & Doors', sub:'Heavy-steel, space-saving, motorized', desc:'Single leaf, telescopic and cantilever designs for factories and gated properties.', img:'images/products/sliding-gates.jpg',
+    benefits:['Single leaf, telescopic and cantilever','Space-saving — slides parallel to fence','Heavy-gauge MS — handles vehicle traffic','Motorized with remote and RFID','Powder-coated finish'],
+    apps:['Factory and industrial entrances','Gated residential colonies','Warehouses and logistics parks','Office and commercial campus gates'],
+    specs:[['Material','Heavy MS (IS 2062)'],['Design','Single / Telescopic / Cantilever'],['Width','Up to 20 ft per leaf'],['Operation','Manual / Motorized + remote'],['Warranty','2 years']] },
+  { id:8, num:'08', cat:'access', name:'Boom Barriers', sub:'RFID, access cards & biometric ready', desc:'Automatic boom gates — integrates with access control for vehicle management.', img:'images/products/boom-barriers.jpg',
+    benefits:['RFID, access cards & biometric integration','3 m, 6 m and 8 m boom lengths','Loop detector and radar sensors','Emergency manual override','Powder-coated weatherproof housing'],
+    apps:['Corporate office parking','Residential colonies','Hospitals and institutions','Toll and ticketing systems'],
+    specs:[['Boom Length','3 m / 6 m / 8 m'],['Operation Speed','3–6 seconds'],['Control','RFID / Card / Remote'],['Power','230V AC'],['Warranty','2 years']] },
+  { id:9, num:'09', cat:'access', name:'Dock Levelers', sub:'Steel bridging for warehouse loading docks', desc:'Anti-slip deck, toe guards and optional sealing for safe, efficient operations.', img:'images/products/dock-levelers.jpg',
+    benefits:['Steel bridging — truck to dock gap eliminated','Anti-slip deck for safety','Hydraulic or mechanical operation','Toe guards and side weather sealing','High-cycle rated'],
+    apps:['E-commerce warehouses','Cold chain logistics','Manufacturing facilities','Distribution centers'],
+    specs:[['Type','Hydraulic / Mechanical'],['Capacity','6–12 tonnes'],['Deck Width','1.8–2.2 m standard'],['Lip Length','400–600 mm'],['Warranty','2 years']] },
+  { id:10, num:'10', cat:'structure', name:'MS Structures', sub:'Custom mild steel fabrication', desc:'Sheds, canopies, mezzanine floors and structural frameworks for industrial and commercial projects.', img:'images/products/ms-structures.jpg',
+    benefits:['Custom design for any size and load','Hot-dip galvanized or painted finish','In-house fabrication — precise tolerances','Fast installation — pre-fabricated','Structural certification available'],
+    apps:['Factory and warehouse sheds','Canopies and pergolas','Mezzanine floors and platforms','Industrial staircases'],
+    specs:[['Material','MS (IS 2062 Grade A)'],['Finish','Galvanized / Painted'],['Design','Custom to requirements'],['Fabrication','In-house workshop'],['Warranty','1 year on installation']] },
+  { id:11, num:'11', cat:'shutter', name:'Residential Shutters', sub:'Elegant garage & entrance shutters', desc:'Stylish, durable shutters for homes, villas and residential garages.', img:'images/products/residential-shutters.jpg',
+    benefits:['Powder-coated in any RAL colour','Spring or motorized operation','Custom sizes for any opening','Weather sealed and insulated options','Quiet motor available'],
+    apps:['Home garages','Villa entrances','Apartment parking','Residential compounds'],
+    specs:[['Material','Aluminium / GI'],['Width Range','Up to 16 ft'],['Operation','Manual / Motorized'],['Finish','Powder-coated'],['Warranty','2 years']] },
+  { id:12, num:'12', cat:'shutter', tag:'Smart', name:'Motorized Shutters', sub:'Remote & app-controlled operation', desc:'Quiet, reliable motors with remote control, timer and smart home integration.', img:'images/products/motorized-shutters.jpg',
+    benefits:['Remote and app control','Timer-based auto open/close','Smart home integration (Alexa/Google)','Emergency manual override','Silent motor technology'],
+    apps:['Modern retail stores','Smart homes and villas','Office buildings','Any high-frequency use property'],
+    specs:[['Motor Type','AC Tubular / Chain drive'],['Power','230V AC'],['Remote','RF + App control'],['Speed','Up to 10 cm/s'],['Warranty','2 years on motor']] },
+];
+
+const toSlug = (text) => text
+  .toLowerCase()
+  .replace(/&/g, ' and ')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '');
+
+const productPageById = {
+  1: 'aluminium-rolling-shutters.html',
+  2: 'galvalume-rolling-shutters.html',
+  3: 'perforated-rolling-shutters.html',
+  4: 'polycarbonate-shutters.html',
+  5: 'mesh-shutters.html',
+  6: 'high-speed-doors.html',
+  7: 'sliding-gates-and-doors.html',
+  8: 'boom-barriers.html',
+  9: 'dock-levelers.html',
+  10: 'ms-structures.html',
+  11: 'residential-shutters.html',
+  12: 'motorized-rolling-shutters.html'
+};
+
+products.forEach((p) => {
+  p.slug = toSlug(p.name);
+  p.pagePath = productPageById[p.id] || 'products.html';
+});
+
+function makeSVG(id) {
+  const svgs = {
+    1:`<svg viewBox="0 0 300 400" fill="none"><rect width="300" height="400" fill="#1e2122"/><g opacity=".22"><rect x="30" y="50" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="68" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="86" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="104" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="122" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="140" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="158" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="176" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="194" width="240" height="9" fill="#c8a96e" rx="1"/><rect x="30" y="212" width="240" height="9" fill="#c8a96e" rx="1"/></g><text x="150" y="360" text-anchor="middle" font-family="monospace" font-size="11" fill="#555" letter-spacing="2">ALUMINIUM</text></svg>`,
+    2:`<svg viewBox="0 0 300 400" fill="none"><rect width="300" height="400" fill="#181a1c"/><g opacity=".2"><rect x="30" y="50" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="70" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="90" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="110" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="130" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="150" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="170" width="240" height="10" fill="#8aabb8" rx="1"/><rect x="30" y="190" width="240" height="10" fill="#8aabb8" rx="1"/></g><text x="150" y="360" text-anchor="middle" font-family="monospace" font-size="11" fill="#555" letter-spacing="2">GALVALUME</text></svg>`,
+    3:`<svg viewBox="0 0 300 400" fill="none"><rect width="300" height="400" fill="#141516"/><g opacity=".28"><rect x="30" y="50" width="240" height="8" fill="#888" rx="1"/><g fill="#141516"><circle cx="50" cy="54" r="3"/><circle cx="70" cy="54" r="3"/><circle cx="90" cy="54" r="3"/><circle cx="110" cy="54" r="3"/><circle cx="130" cy="54" r="3"/><circle cx="150" cy="54" r="3"/><circle cx="170" cy="54" r="3"/><circle cx="190" cy="54" r="3"/><circle cx="210" cy="54" r="3"/><circle cx="230" cy="54" r="3"/></g><rect x="30" y="66" width="240" height="8" fill="#888" rx="1"/><rect x="30" y="82" width="240" height="8" fill="#888" rx="1"/><rect x="30" y="98" width="240" height="8" fill="#888" rx="1"/><rect x="30" y="114" width="240" height="8" fill="#888" rx="1"/><rect x="30" y="130" width="240" height="8" fill="#888" rx="1"/><rect x="30" y="146" width="240" height="8" fill="#888" rx="1"/><rect x="30" y="162" width="240" height="8" fill="#888" rx="1"/></g><text x="150" y="360" text-anchor="middle" font-family="monospace" font-size="11" fill="#555" letter-spacing="2">PERFORATED</text></svg>`,
+    4:`<svg viewBox="0 0 300 400" fill="none"><rect width="300" height="400" fill="#14181e"/><g opacity=".2"><rect x="30" y="50" width="240" height="12" fill="#6eaacc" rx="2"/><rect x="30" y="72" width="240" height="12" fill="#6eaacc" rx="2"/><rect x="30" y="94" width="240" height="12" fill="#6eaacc" rx="2"/><rect x="30" y="116" width="240" height="12" fill="#6eaacc" rx="2"/><rect x="30" y="138" width="240" height="12" fill="#6eaacc" rx="2"/><rect x="30" y="160" width="240" height="12" fill="#6eaacc" rx="2"/><rect x="30" y="182" width="240" height="12" fill="#6eaacc" rx="2"/></g><text x="150" y="360" text-anchor="middle" font-family="monospace" font-size="11" fill="#555" letter-spacing="2">POLYCARBONATE</text></svg>`,
+    5:`<svg viewBox="0 0 300 400" fill="none"><rect width="300" height="400" fill="#131414"/><g opacity=".22" stroke="#999" stroke-width="1"><line x1="30" y1="50" x2="270" y2="50"/><line x1="30" y1="68" x2="270" y2="68"/><line x1="30" y1="86" x2="270" y2="86"/><line x1="30" y1="104" x2="270" y2="104"/><line x1="30" y1="122" x2="270" y2="122"/><line x1="30" y1="140" x2="270" y2="140"/><line x1="30" y1="158" x2="270" y2="158"/><line x1="30" y1="50" x2="30" y2="166"/><line x1="52" y1="50" x2="52" y2="166"/><line x1="74" y1="50" x2="74" y2="166"/><line x1="96" y1="50" x2="96" y2="166"/><line x1="118" y1="50" x2="118" y2="166"/><line x1="140" y1="50" x2="140" y2="166"/><line x1="162" y1="50" x2="162" y2="166"/><line x1="184" y1="50" x2="184" y2="166"/><line x1="206" y1="50" x2="206" y2="166"/><line x1="228" y1="50" x2="228" y2="166"/><line x1="250" y1="50" x2="250" y2="166"/><line x1="270" y1="50" x2="270" y2="166"/></g><text x="150" y="360" text-anchor="middle" font-family="monospace" font-size="11" fill="#555" letter-spacing="2">MESH</text></svg>`,
+    default:`<svg viewBox="0 0 300 400" fill="none"><rect width="300" height="400" fill="#141516"/><rect x="60" y="80" width="180" height="220" fill="#1e2022" rx="2" opacity=".4"/><g opacity=".3"><rect x="60" y="80" width="180" height="18" fill="#e07b2a"/><rect x="60" y="108" width="180" height="14" fill="#888"/><rect x="60" y="132" width="180" height="14" fill="#888"/><rect x="60" y="156" width="180" height="14" fill="#888"/><rect x="60" y="180" width="180" height="14" fill="#888"/><rect x="60" y="204" width="180" height="14" fill="#888"/><rect x="60" y="228" width="180" height="14" fill="#888"/></g></svg>`
+  };
+  return svgs[id] || svgs.default;
+}
+
+function renderGrid(filter='all') {
+  const list = filter==='all' ? products : products.filter(p=>p.cat===filter);
+  document.getElementById('productGrid').innerHTML = list.map(p=>`
+    <a class="prod-card" href="/products/${p.pagePath}">
+      <div class="prod-img">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='${makeSVG(p.id).replace(/'/g, "&apos;")}'">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${makeSVG(p.id)}</div>`}
+      </div>
+      ${p.tag ? `<div class="prod-tag">${p.tag}</div>` : ''}
+      <div class="prod-body">
+        <div class="prod-num">${p.num}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+      </div>
+    </a>
+  `).join('');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.cat);
+  });
+});
+
+renderGrid();
+
+const revealObs = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>revealObs.observe(r));
+</script>
+
+<!-- Fix 2: Sticky mobile CTA bar -->
+<div class="mobile-cta-bar" aria-label="Quick actions">
+  <a href="tel:+919971249043" class="mobile-cta-btn mobile-cta-call" aria-label="Call us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.57 4.9 2 2 0 0 1 3.54 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a>
+  <a href="https://wa.me/919971249043?text=Hi%2C%20I%20want%20a%20free%20quote%20for%20rolling%20shutters%20at%20my%20premises." class="mobile-cta-btn mobile-cta-wa" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+  <a href="/contact.html" class="mobile-cta-btn mobile-cta-quote" aria-label="Get quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Get Quote</a>
+</div>
+<script src="/header.js"></script>
+<script src="/footer.js"></script>
+<script src="/mobile.js"></script>
+</body>
+</html>
+
